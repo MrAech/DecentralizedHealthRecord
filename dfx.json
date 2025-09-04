@@ -1,0 +1,45 @@
+{
+  "canisters": {
+    "Health_backend": {
+      "candid": "src/Health_backend/Health_backend.did",
+      "package": "Health_backend",
+      "type": "rust"
+    },
+    "Health_frontend": {
+      "dependencies": [
+        "Health_backend"
+      ],
+      "source": [
+        "src/Health_frontend/dist"
+      ],
+      "type": "assets",
+      "workspace": "Health_frontend"
+    },
+    "internet_identity": {
+      "candid": "https://github.com/dfinity/internet-identity/releases/latest/download/internet_identity.did",
+      "frontend": {},
+      "remote": {
+        "id": {
+          "ic": "rdmx6-jaaaa-aaaaa-aaadq-cai"
+        }
+      },
+      "type": "custom",
+      "wasm": "https://github.com/dfinity/internet-identity/releases/latest/download/internet_identity_dev.wasm.gz"
+    }
+  },
+  "defaults": {
+    "bitcoin": {
+      "enabled": true,
+      "log_level": "info",
+      "nodes": [
+        "127.0.0.1:18444"
+      ]
+    },
+    "build": {
+      "args": "",
+      "packtool": ""
+    }
+  },
+  "output_env_file": ".env",
+  "version": 1
+}
