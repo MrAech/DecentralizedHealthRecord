@@ -1,13 +1,31 @@
 {
   "canisters": {
-    "Health_backend": {
-      "candid": "src/Health_backend/Health_backend.did",
-      "package": "Health_backend",
+    "identity_management": {
+      "candid": "src/identity_management/identity_management.did",
+      "package": "identity_management",
+      "type": "rust"
+    },
+    "medical_records": {
+      "candid": "src/medical_records/medical_records.did",
+      "package": "medical_records",
+      "type": "rust"
+    },
+    "access_control": {
+      "candid": "src/access_control/access_control.did",
+      "package": "access_control",
+      "type": "rust"
+    },
+    "qr_generation": {
+      "candid": "src/qr_generation/qr_generation.did",
+      "package": "qr_generation",
       "type": "rust"
     },
     "Health_frontend": {
       "dependencies": [
-        "Health_backend"
+        "identity_management",
+        "medical_records",
+        "access_control",
+        "qr_generation"
       ],
       "source": [
         "src/Health_frontend/dist"

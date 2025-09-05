@@ -1,0 +1,31 @@
+type QRCode = record {
+  id: text;
+  patient_id: principal;
+  data_hash: text;
+  encrypted_payload: text;
+  created_at: nat64;
+  expires_at: opt nat64;
+  is_active: bool;
+};
+
+type QRData = record {
+  patient_id: principal;
+  access_token: text;
+  timestamp: nat64;
+  medical_record_ids: vec text;
+};
+
+type Result = variant {
+  Ok: text;
+  Err: text;
+};
+
+service : {
+  generate_qr_code: (vec text, opt nat64) -> (Result);
+  get_qr_code: (text) -> (Result) query;
+  get_patient_qr_codes: () -> (vec QRCode) query;
+  validate_qr_code: (text, text) -> (Result) query;
+  deactivate_qr_code: (text) -> (Result);
+  get_qr_code_data: (text) -> (Result) query;
+}
+

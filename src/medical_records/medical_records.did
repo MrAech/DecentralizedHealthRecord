@@ -1,0 +1,48 @@
+type MedicalRecord = record {
+  id: text;
+  patient_id: principal;
+  provider_id: principal;
+  record_type: RecordType;
+  encrypted_data: vec nat8;
+  version: nat64;
+  created_at: nat64;
+  updated_at: nat64;
+  is_active: bool;
+};
+
+type RecordType = variant {
+  Diagnosis;
+  Treatment;
+  Medication;
+  LabResult;
+  Imaging;
+  Other;
+};
+
+type AuditEntry = record {
+  record_id: text;
+  action: AuditAction;
+  actor: principal;
+  timestamp: nat64;
+  details: text;
+};
+
+type AuditAction = variant {
+  Created;
+  Updated;
+  Accessed;
+  Deleted;
+};
+
+type Result = variant {
+  Ok: text;
+  Err: text;
+};
+
+service : {
+  create_medical_record: (principal, RecordType, text) -> (Result);
+  get_medical_records: (principal) -> (Result) query;
+  get_medical_record: (text) -> (Result) query;
+  update_medical_record: (text, text) -> (Result);
+  get_audit_log: (text) -> (vec AuditEntry) query;
+}

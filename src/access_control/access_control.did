@@ -1,0 +1,44 @@
+type Permission = record {
+  resource: text;
+  action: text;
+  granted: bool;
+};
+
+type Consent = record {
+  id: text;
+  patient_id: principal;
+  provider_id: principal;
+  resource_type: text;
+  granted: bool;
+  expires_at: opt nat64;
+  created_at: nat64;
+};
+
+type Role = record {
+  name: text;
+  permissions: vec Permission;
+};
+
+type EmergencyLevel = variant {
+  Low;
+  Medium;
+  High;
+  Critical;
+};
+
+type Result = variant {
+  Ok: text;
+  Err: text;
+};
+
+service : {
+  assign_role: (principal, text) -> (Result);
+  check_permission: (principal, text, text) -> (bool) query;
+  request_consent: (principal, text, opt nat64) -> (Result);
+  grant_consent: (text) -> (Result);
+  check_consent: (principal, principal, text) -> (bool) query;
+  grant_emergency_access: (principal, EmergencyLevel) -> (Result);
+  has_emergency_access: (principal) -> (opt EmergencyLevel) query;
+  get_user_permissions: (principal) -> (vec Permission) query;
+};
+

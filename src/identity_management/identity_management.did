@@ -1,0 +1,33 @@
+type User = record {
+  id: principal;
+  name: text;
+  email: text;
+  role: UserRole;
+  is_verified: bool;
+  created_at: nat64;
+};
+
+type UserRole = variant {
+  Patient;
+  HealthcareProvider;
+  Admin;
+};
+
+type Result = variant {
+  Ok: text;
+  Err: text;
+};
+
+type ResultUser = variant {
+  Ok: User;
+  Err: text;
+};
+
+service : {
+  register_user: (text, text, UserRole) -> (Result);
+  get_user: () -> (ResultUser) query;
+  get_user_by_id: (principal) -> (ResultUser) query;
+  verify_user: (principal) -> (Result);
+  get_all_users: () -> (vec User) query;
+  is_user_verified: (principal) -> (bool) query;
+}

@@ -1,5 +1,8 @@
 [workspace]
 members = [
-    "src/Health_backend"
+    "src/identity_management",
+    "src/medical_records",
+    "src/access_control",
+    "src/qr_generation"
 ]
 resolver = "2"
